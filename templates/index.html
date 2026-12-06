@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>666 IG SECURITY</title>
+<style>
+:root{color-scheme:dark;--bg:#070a0d;--panel:#10171c;--line:#26343a;--green:#00e6a0;--muted:#91a1a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#10251f 0,transparent 35%),var(--bg);color:#eaf3f1;font:16px system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 16px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+.logo{font-weight:900;letter-spacing:1px;font-size:clamp(22px,5vw,34px)}.logo span{color:var(--green)}.tag{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#111a1e,#0b1115);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px;box-shadow:0 12px 40px #0005}
+h2{font-size:19px;margin:0 0 16px}.field{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:190px;background:#070c0f;border:1px solid #34454a;border-radius:9px;padding:14px;color:white;font-size:16px}
+button{background:var(--green);border:0;border-radius:9px;padding:13px 20px;font-weight:800;color:#04130e;cursor:pointer}
+label{display:flex;gap:10px;align-items:flex-start;color:#bdc9c7;font-size:14px;margin:16px 0;line-height:1.7}
+small,.muted{color:var(--muted);line-height:1.7}.status{margin-top:16px;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.card{background:#0a1013;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card h3{margin:0 0 10px;color:var(--green);font-size:15px}.card pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#d4e0dc;font:13px/1.8 ui-monospace,monospace}
+#output{display:none}.error{color:#ff8585}.footer{text-align:center;color:#718087;font-size:12px;margin:24px 0}
+</style></head>
+<body><main>
+<header class="top"><div><div class="logo">666 <span>IG SECURITY</span></div><div class="tag">Defensive Website Security Audit</div></div><div class="tag">v1.0</div></header>
+<section class="panel">
+<h2>بررسی امنیت دامنه</h2>
+<p class="muted">دامنه‌ای را وارد کنید که مالک آن هستید یا مجوز کتبی بررسی آن را دارید. این ابزار فقط بررسی‌های محدود و غیرمخرب انجام می‌دهد.</p>
+<div class="field"><input id="domain" placeholder="example.com" autocomplete="url"><button id="run">شروع بررسی</button></div>
+<label><input id="authorized" type="checkbox"> تأیید می‌کنم مالک دامنه هستم یا اجازه صریح برای بررسی امنیتی آن دارم.</label>
+<div id="status" class="status" role="status"></div>
+</section>
+<section class="panel" id="output"><h2>گزارش بررسی</h2><div id="report" class="grid"></div><p class="muted" id="notice"></p><button id="download" type="button">دریافت گزارش JSON</button></section>
+<div class="footer">666 IG SECURITY · بررسی دفاعی محدود · هیچ رمز یا اطلاعات ورود دریافت نمی‌شود.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let lastReport=null;
+function card(title,obj){return `<article class="card"><h3>${title}</h3><pre>${escapeHtml(JSON.stringify(obj,null,2))}</pre></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('run').addEventListener('click',async()=>{
+ const domain=$('domain').value.trim(), ok=$('authorized').checked;
+ $('status').className='status';$('status').textContent='در حال بررسی...';$('output').style.display='none';
+ try{
+  const res=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain,authorized:ok})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'خطا در بررسی');
+  lastReport=data;$('report').innerHTML=card('DNS',data.dns)+card('TLS / SSL',data.tls)+card('Security Headers',data.headers)+card('پورت‌های منتخب',data.ports);
+  $('notice').textContent=data.notice+' · '+data.timestamp;$('output').style.display='block';$('status').textContent='بررسی تمام شد.';
+ }catch(e){$('status').className='status error';$('status').textContent=e.message}
+});
+$('download').addEventListener('click',()=>{if(!lastReport)return;const blob=new Blob([JSON.stringify(lastReport,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='666-security-report.json';a.click();URL.revokeObjectURL(a.href)});
+</script></body></html>
