@@ -1,16 +1,17 @@
-## Hi there 👋
+# 666 IG SECURITY
 
-<!--
-**g32104905-lang/g32104905-lang** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+A small defensive website-audit app for domains the operator owns or is explicitly authorized to test.
 
-Here are some ideas to get you started:
+## Render settings
+- Runtime: Python 3
+- Build command: `pip install -r requirements.txt`
+- Start command: `gunicorn app:app`
+- Root directory: repository root
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Checks
+- DNS resolution
+- TLS certificate metadata and expiry
+- A small set of HTTP security headers
+- Connectivity checks for ports 80, 443, 8080 and 8443 only
+
+The app rejects non-public IP destinations, does not follow HTTP redirects, requires an authorization confirmation, and rate-limits repeat checks per domain. It is not a full penetration-testing suite and does not exploit vulnerabilities.
