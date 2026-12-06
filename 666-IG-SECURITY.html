@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b0a">
+<title>666 IG SECURITY</title>
+<style>
+:root{
+  --bg:#070a09;--panel:#0d1311;--panel2:#101916;--line:#1d3028;
+  --green:#35f29a;--green2:#16b978;--text:#e7f4ed;--muted:#8ca398;
+  --red:#ff6474;--yellow:#ffd166;--blue:#73c9ff;--radius:17px;
+  font-family:Tahoma,Arial,sans-serif
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#123b2b 0,transparent 38%),var(--bg);color:var(--text);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--green)}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#080e0c;border-left:1px solid var(--line);padding:24px 17px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 7px 25px;border-bottom:1px solid var(--line)}
+.brand-mark{width:45px;height:45px;border:1px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:19px;box-shadow:0 0 22px #35f22922}
+.brand strong{display:block;letter-spacing:1px;font-size:15px}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-label{font-size:10px;color:#668477;margin:24px 10px 9px;letter-spacing:1px}
+.nav{display:grid;gap:6px}
+.nav button{border:1px solid transparent;background:transparent;color:#a8bcb1;text-align:right;padding:12px 13px;border-radius:11px;display:flex;gap:11px;align-items:center}
+.nav button:hover,.nav button.active{background:#10231a;border-color:#1b4c35;color:var(--green)}
+.nav .ico{width:20px;text-align:center}
+.side-note{position:absolute;bottom:20px;right:17px;left:17px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px;line-height:1.9}
+main{padding:27px clamp(16px,3vw,42px);max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
+.topbar h1{font-size:clamp(20px,3vw,29px);margin:0}.topbar p{color:var(--muted);font-size:12px;margin:7px 0 0}
+.status{border:1px solid #24583d;background:#0d2017;color:var(--green);padding:8px 12px;border-radius:30px;font-size:11px;white-space:nowrap}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#10251a,#0c1310 65%);border:1px solid #1e4933;border-radius:var(--radius);padding:25px;position:relative;overflow:hidden;margin-bottom:18px}
+.hero:after{content:"666";position:absolute;left:25px;top:-35px;font-size:130px;font-weight:900;color:#35f29a0b;pointer-events:none}
+.hero h2{margin:0 0 9px;font-size:22px}.hero p{margin:0;color:#a5b9ae;font-size:13px;line-height:1.9;max-width:680px}
+.hero-tag{display:inline-block;color:var(--green);font-size:10px;letter-spacing:2px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.stat{grid-column:span 3}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:27px;margin:9px 0 4px;color:var(--green)}.stat span{font-size:10px;color:#789487}
+.wide{grid-column:span 8}.narrow{grid-column:span 4}.full{grid-column:1/-1}
+.card h3{margin:0 0 14px;font-size:15px}.card p.help{color:var(--muted);font-size:11px;line-height:1.9;margin:-5px 0 15px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tool{background:#0b120f;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.18s}
+.tool:hover{border-color:#2b8055;transform:translateY(-2px)}
+.tool b{display:block;margin:10px 0 5px;font-size:13px}.tool span{font-size:11px;color:var(--muted);line-height:1.7}.tool i{font-style:normal;font-size:21px;color:var(--green)}
+label{display:block;color:#a9bdb2;font-size:11px;margin:13px 0 7px}
+input[type=text],input[type=password],input[type=number]{width:100%;background:#070d0a;border:1px solid #294136;color:var(--text);padding:13px 14px;border-radius:10px;outline:none;direction:ltr;text-align:left}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #35f29a14}
+.btn{border:1px solid #2b704b;background:#123522;color:var(--green);padding:11px 16px;border-radius:10px;margin-top:12px;font-size:12px}
+.btn:hover{background:#17472d}.btn.secondary{background:#111b16;border-color:var(--line);color:#c1d2c8}.btn.danger{color:var(--red);border-color:#60303a;background:#241116}
+.result{margin-top:14px;padding:13px;border:1px solid var(--line);background:#080e0b;border-radius:11px;font-size:12px;line-height:1.9;overflow-wrap:anywhere;white-space:pre-wrap}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}.muted{color:var(--muted)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.meter{height:7px;background:#1a2a22;border-radius:9px;overflow:hidden;margin:12px 0}.meter span{height:100%;display:block;width:0;background:var(--green);transition:.2s}
+.terminal{background:#030705;border:1px solid #1d3b2b;border-radius:12px;padding:14px;min-height:220px;max-height:360px;overflow:auto;direction:ltr;text-align:left;font:12px/1.9 ui-monospace,Consolas,monospace;color:#9ce9bd}
+.terminal .prompt{color:var(--green)}.terminal .err{color:#ff8793}.terminal .info{color:#8bcfff}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:400}
+.pill{display:inline-block;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--muted);font-size:10px}
+.footer{color:#60796c;font-size:10px;text-align:center;padding:25px 0 8px;line-height:1.9}
+.mobile-head{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:5;top:auto;bottom:0;height:auto;width:100%;padding:7px 8px;background:#080e0cf5;border-left:0;border-top:1px solid var(--line)}.brand,.nav-label,.side-note{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:7px 2px;font-size:9px}.nav .ico{font-size:16px}.shell main{padding-bottom:95px}.stat{grid-column:span 6}.wide,.narrow{grid-column:1/-1}}
+@media(max-width:520px){main{padding:17px 12px}.topbar{align-items:flex-start}.status{font-size:9px;padding:7px}.hero{padding:19px}.hero h2{font-size:18px}.tool-grid{grid-template-columns:1fr}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">666</div><div><strong>IG SECURITY</strong><small>SECURITY LAB</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>داشبورد</button>
+    <button data-page="phishing"><span class="ico">⌕</span>تشخیص فیشینگ</button>
+    <button data-page="password"><span class="ico">▣</span>امنیت رمز</button>
+    <button data-page="domain"><span class="ico">◎</span>بررسی دامنه</button>
+    <button data-page="terminal"><span class="ico">›_</span>ترمینال</button>
+    <button data-page="reports"><span class="ico">▤</span>گزارش‌ها</button>
+  </nav>
+  <div class="side-note">این ابزار آموزشی است. بررسی را فقط روی دامنه‌ها و سامانه‌هایی انجام بده که اجازه بررسی آن‌ها را داری.</div>
+</aside>
+<main>
+  <header class="topbar"><div><h1 id="pageTitle">داشبورد امنیت</h1><p>محیط آموزشی تحلیل امنیت وب و محافظت از حساب‌ها</p></div><div class="status">● SYSTEM READY</div></header>
+
+  <section class="page active" id="dashboard">
+    <div class="hero"><span class="hero-tag">CYBER SECURITY / EDUCATION</span><h2>به 666 IG SECURITY خوش آمدی</h2><p>ابزارهای پایه برای شناسایی نشانه‌های فیشینگ، ارزیابی رمز عبور، بررسی DNS و مشاهده برخی هدرهای امنیتی. تمام پردازش‌های رمز عبور در همین مرورگر انجام می‌شوند.</p></div>
+    <div class="grid">
+      <div class="card stat"><small>بررسی‌های انجام‌شده</small><strong id="statChecks">0</strong><span>در این مرورگر</span></div>
+      <div class="card stat"><small>گزارش‌های ذخیره‌شده</small><strong id="statReports">0</strong><span>ذخیره محلی</span></div>
+      <div class="card stat"><small>ابزارهای فعال</small><strong>6</strong><span>ابزار آموزشی</span></div>
+      <div class="card stat"><small>وضعیت سامانه</small><strong style="font-size:19px">READY</strong><span>بدون نیاز به نصب</span></div>
+      <div class="card wide"><h3>ابزارهای سریع</h3><div class="tool-grid">
+        <div class="tool" data-open="phishing"><i>⌕</i><b>تشخیص لینک فیشینگ</b><span>بررسی نشانه‌های مشکوک در URL</span></div>
+        <div class="tool" data-open="password"><i>▣</i><b>ارزیابی رمز عبور</b><span>سنجش قدرت رمز به‌صورت محلی</span></div>
+        <div class="tool" data-open="domain"><i>◎</i><b>اطلاعات DNS</b><span>دریافت رکوردهای عمومی دامنه</span></div>
+        <div class="tool" data-open="domain"><i>◇</i><b>هدرهای امنیتی</b><span>بررسی هدرهای قابل مشاهده مرورگر</span></div>
+      </div></div>
+      <div class="card narrow"><h3>آخرین فعالیت‌ها</h3><div id="recent" class="muted" style="font-size:11px;line-height:2">هنوز گزارشی ثبت نشده است.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="phishing">
+    <div class="card"><h3>⌕ تشخیص نشانه‌های فیشینگ</h3><p class="help">یک URL را وارد کن. این ابزار فقط نشانه‌های ظاهری را بررسی می‌کند و اعتبار یا مالکیت سایت را تضمین نمی‌کند.</p>
+      <label for="urlInput">آدرس وب‌سایت</label><input id="urlInput" type="text" placeholder="https://example.com" autocomplete="off">
+      <button class="btn" id="checkUrl">تحلیل آدرس</button><div class="result" id="urlResult">منتظر دریافت آدرس…</div>
+    </div>
+  </section>
+
+  <section class="page" id="password">
+    <div class="grid">
+      <div class="card wide"><h3>▣ ارزیابی قدرت رمز عبور</h3><p class="help">رمز واردشده به هیچ سروری ارسال یا در گزارش‌ها ذخیره نمی‌شود. برای حفظ حریم خصوصی، از رمز واقعی حساب خود استفاده نکن.</p>
+        <label for="passInput">رمز آزمایشی</label><input id="passInput" type="password" placeholder="یک رمز آزمایشی وارد کن" autocomplete="off">
+        <div class="meter"><span id="meterBar"></span></div><div id="passResult" class="muted" style="font-size:12px">قدرت رمز هنوز بررسی نشده است.</div>
+        <button class="btn secondary" id="togglePass">نمایش / مخفی‌کردن</button>
+      </div>
+      <div class="card narrow"><h3>تولید رمز تصادفی</h3><p class="help">رمز تصادفی با مولد امن مرورگر ساخته می‌شود.</p>
+        <label for="passLength">طول رمز (۱۲ تا ۶۴)</label><input id="passLength" type="number" min="12" max="64" value="20">
+        <button class="btn" id="generatePass">تولید رمز</button><div class="result" id="generated">هنوز رمزی ساخته نشده است.</div><button class="btn secondary" id="copyPass">کپی رمز</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="domain">
+    <div class="grid">
+      <div class="card wide"><h3>◎ بررسی DNS عمومی</h3><p class="help">رکوردهای A و AAAA از سرویس عمومی DNS-over-HTTPS دریافت می‌شوند. فقط دامنه‌های عمومی را بررسی کن.</p>
+        <label for="dnsInput">دامنه</label><input id="dnsInput" type="text" placeholder="example.com">
+        <div class="row"><button class="btn" id="checkDns">بررسی رکورد A</button><button class="btn secondary" id="checkDns6">بررسی رکورد AAAA</button></div><div class="result" id="dnsResult">نتیجه DNS اینجا نمایش داده می‌شود.</div>
+      </div>
+      <div class="card narrow"><h3>◇ بررسی دسترسی HTTPS</h3><p class="help">مرورگر امکان خواندن مستقیم جزئیات گواهی SSL سایت‌های دیگر را نمی‌دهد. این بررسی فقط تلاش می‌کند آدرس HTTPS را باز کند.</p>
+        <label for="httpsInput">دامنه</label><input id="httpsInput" type="text" placeholder="example.com">
+        <button class="btn" id="checkHttps">آزمایش HTTPS</button><div class="result" id="httpsResult">آماده بررسی.</div>
+      </div>
+      <div class="card full"><h3>▤ بررسی هدرهای امنیتی</h3><p class="help">خواندن هدرهای سایت‌های دیگر معمولاً به‌دلیل سیاست CORS مرورگر محدود است. اگر سایت اجازه دسترسی ندهد، نتیجه «غیرقابل خواندن» است، نه الزاماً ناامن.</p>
+        <label for="headerInput">آدرس سایت</label><input id="headerInput" type="text" placeholder="https://example.com">
+        <button class="btn" id="checkHeaders">بررسی هدرها</button><div class="result" id="headerResult">هنوز بررسی نشده است.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="terminal">
+    <div class="card"><h3>›_ ترمینال آموزشی</h3><p class="help">این ترمینال شبیه‌ساز دستورات داخلی همین برنامه است و دستورات سیستم‌عامل یا حمله به سایت‌ها را اجرا نمی‌کند.</p>
+      <div class="terminal" id="terminalOutput"><div class="info">666 IG SECURITY LAB [browser edition]</div><div>Type <b>help</b> to see available commands.</div></div>
+      <label for="terminalInput">دستور</label><div class="row"><input id="terminalInput" type="text" placeholder="help" dir="ltr"><button class="btn" id="runCommand" style="flex:0 0 auto">اجرا</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="reports">
+    <div class="card"><div class="row"><div><h3>▤ تاریخچه گزارش‌ها</h3><p class="help">گزارش‌ها فقط در حافظه محلی همین مرورگر ذخیره می‌شوند.</p></div><button class="btn secondary" id="exportReports" style="flex:0 0 auto">خروجی JSON</button><button class="btn danger" id="clearReports" style="flex:0 0 auto">پاک‌کردن</button></div>
+      <div style="overflow:auto"><table><thead><tr><th>زمان</th><th>نوع بررسی</th><th>هدف</th><th>نتیجه</th></tr></thead><tbody id="reportRows"><tr><td colspan="4" class="muted">گزارشی وجود ندارد.</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <div class="footer">666 IG SECURITY · EDUCATIONAL TOOLKIT · CLIENT-SIDE DEMO<br>این ابزار وابسته به اینستاگرام نیست و به حساب‌های کاربری دسترسی ندارد.</div>
+</main>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const pages = ["dashboard","phishing","password","domain","terminal","reports"];
+const titles = {dashboard:"داشبورد امنیت",phishing:"تشخیص فیشینگ",password:"امنیت رمز عبور",domain:"بررسی دامنه",terminal:"ترمینال آموزشی",reports:"گزارش‌ها"};
+function navigate(id){
+  pages.forEach(p=>$(p).classList.toggle("active",p===id));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  $("pageTitle").textContent=titles[id]||"666 IG SECURITY";
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.open)));
+
+const storeKey="666igsecurity_reports_v1";
+function getReports(){try{return JSON.parse(localStorage.getItem(storeKey)||"[]")}catch{return []}}
+function addReport(type,target,result){
+  const arr=getReports();arr.unshift({time:new Date().toLocaleString("fa-IR"),type,target,result});
+  localStorage.setItem(storeKey,JSON.stringify(arr.slice(0,200)));refreshReports();
+}
+function refreshReports(){
+  const arr=getReports();$("statReports").textContent=arr.length;$("statChecks").textContent=arr.length;
+  $("reportRows").innerHTML=arr.length?arr.map(r=>`<tr><td>${esc(r.time)}</td><td>${esc(r.type)}</td><td dir="ltr">${esc(r.target)}</td><td>${esc(r.result)}</td></tr>`).join(""):'<tr><td colspan="4" class="muted">گزارشی وجود ندارد.</td></tr>';
+  $("recent").innerHTML=arr.length?arr.slice(0,4).map(r=>`<div>• ${esc(r.type)} — ${esc(r.target)}</div>`).join(""):"هنوز گزارشی ثبت نشده است.";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function parseUrl(raw){
+  let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:"https://"+raw)}catch{return null}
+  return u;
+}
+$("checkUrl").addEventListener("click",()=>{
+  const raw=$("urlInput").value.trim(),u=parseUrl(raw),out=[];
+  if(!raw){$("urlResult").textContent="ابتدا یک آدرس وارد کن.";return}
+  if(!u){$("urlResult").innerHTML='<span class="bad">آدرس معتبر نیست.</span>';return}
+  const host=u.hostname.toLowerCase();
+  if(u.protocol!=="https:")out.push("اتصال از HTTPS استفاده نمی‌کند.");
+  if(u.username||u.password||raw.includes("@"))out.push("وجود اطلاعات قبل از @ می‌تواند برای فریب کاربر استفاده شود.");
+  if(host.startsWith("xn--")||host.split(".").some(x=>x.startsWith("xn--")))out.push("دامنه دارای بخش Punycode است؛ نام نمایشی را با دقت بررسی کن.");
+  if((host.match(/-/g)||[]).length>=2)out.push("تعداد خط تیره‌ها در نام دامنه زیاد است.");
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host))out.push("آدرس از IP مستقیم استفاده می‌کند.");
+  if(host.includes("instagram")&&!/(^|\.)instagram\.com$/.test(host))out.push("نام Instagram در دامنه‌ای غیر از instagram.com دیده می‌شود.");
+  if(host.replace(/^www\./,"").split(".").length>4)out.push("زیر دامنه‌های متعدد دارد.");
+  const result=out.length?out.join(" | "):"نشانه واضحی با قواعد ساده پیدا نشد؛ این به معنی امن‌بودن سایت نیست.";
+  $("urlResult").innerHTML=out.length?'<span class="warn">⚠ نیازمند بررسی بیشتر</span><br>'+out.map(esc).join("<br>"):'<span class="good">✓ نشانه واضحی پیدا نشد</span><br>'+esc(result);
+  addReport("تحلیل URL",host,out.length?out.length+" هشدار":"بدون هشدار آشکار");
+});
+function evaluatePassword(p){
+  let score=0,notes=[];
+  if(p.length>=14)score+=2;else if(p.length>=10)score++;
+  if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;
+  if(/\d/.test(p))score++;
+  if(/[^A-Za-z0-9]/.test(p))score++;
+  if(/(.)\1{2,}/.test(p)){score=Math.max(0,score-1);notes.push("از تکرار چندباره یک نویسه پرهیز کن.")}
+  if(/password|123456|qwerty|instagram|admin/i.test(p)){score=0;notes.push("از واژه‌ها و الگوهای قابل حدس استفاده نکن.")}
+  if(p.length<12)notes.push("طول ۱۲ نویسه یا بیشتر پیشنهاد می‌شود.");
+  if(!notes.length)notes.push("برای هر حساب رمز یکتا و تأیید دومرحله‌ای فعال کن.");
+  return {score:Math.min(5,score),notes};
+}
+$("passInput").addEventListener("input",()=>{
+  const p=$("passInput").value;
+  if(!p){$("passResult").textContent="قدرت رمز هنوز بررسی نشده است.";$("meterBar").style.width="0";return}
+  const r=evaluatePassword(p),labels=["بسیار ضعیف","ضعیف","متوسط","خوب","قوی","بسیار قوی"];
+  $("meterBar").style.width=(r.score/5*100)+"%";
+  $("passResult").innerHTML=`<b>${labels[r.score]}</b><br>${r.notes.map(esc).join("<br>")}`;
+});
+$("togglePass").addEventListener("click",()=>{$("passInput").type=$("passInput").type==="password"?"text":"password"});
+$("generatePass").addEventListener("click",()=>{
+  let n=Math.max(12,Math.min(64,Number($("passLength").value)||20));$("passLength").value=n;
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_";
+  const bytes=new Uint32Array(n);crypto.getRandomValues(bytes);
+  const p=Array.from(bytes,x=>chars[x%chars.length]).join("");
+  $("generated").textContent=p;addReport("تولید رمز","محلی","رمز تصادفی ساخته شد");
+});
+$("copyPass").addEventListener("click",async()=>{
+  const t=$("generated").textContent;if(!t||t.includes("هنوز"))return;
+  try{await navigator.clipboard.writeText(t);$("generated").textContent=t+"  (کپی شد)"}catch{$("generated").textContent=t+"  (کپی خودکار در این مرورگر مجاز نیست)"}
+});
+async function dnsLookup(type){
+  let d=$("dnsInput").value.trim().replace(/^https?:\/\//,"").split("/")[0];
+  if(!d){$("dnsResult").textContent="دامنه را وارد کن.";return}
+  $("dnsResult").textContent="در حال دریافت اطلاعات DNS…";
+  try{
+    const res=await fetch("https://dns.google/resolve?name="+encodeURIComponent(d)+"&type="+type,{headers:{accept:"application/dns-json"}});
+    if(!res.ok)throw Error("HTTP "+res.status);
+    const data=await res.json(),answers=data.Answer||[];
+    const lines=answers.map(a=>`${a.name}  TTL:${a.TTL}  ${a.data}`);
+    $("dnsResult").textContent=lines.length?lines.join("\n"):"برای این نوع رکورد پاسخی دریافت نشد.";
+    addReport("DNS "+type,d,answers.length+" رکورد");
+  }catch(e){$("dnsResult").textContent="دریافت DNS ناموفق بود: "+e.message+" (ممکن است اتصال یا سیاست شبکه مانع شده باشد.)"}
+}
+$("checkDns").addEventListener("click",()=>dnsLookup("A"));
+$("checkDns6").addEventListener("click",()=>dnsLookup("AAAA"));
+function cleanDomain(v){return v.trim().replace(/^https?:\/\//i,"").split("/")[0]}
+$("checkHttps").addEventListener("click",async()=>{
+  const d=cleanDomain($("httpsInput").value);if(!d){$("httpsResult").textContent="دامنه را وارد کن.";return}
+  $("httpsResult").textContent="در حال آزمایش دسترسی HTTPS…";
+  try{
+    await fetch("https://"+d+"/",{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(9000)});
+    $("httpsResult").innerHTML='<span class="warn">درخواست ارسال شد.</span><br>به‌دلیل محدودیت مرورگر، پاسخ و اعتبار گواهی از اینجا قابل تأیید نیست.';
+    addReport("آزمایش HTTPS",d,"درخواست ارسال شد؛ گواهی تأیید نشده");
+  }catch(e){$("httpsResult").textContent="ارتباط برقرار نشد یا مرورگر درخواست را مسدود کرد. این نتیجه به‌تنهایی اثبات خرابی SSL نیست.";addReport("آزمایش HTTPS",d,"نتیجه نامشخص / خطای اتصال")}
+});
+$("checkHeaders").addEventListener("click",async()=>{
+  let u=parseUrl($("headerInput").value.trim());if(!u){$("headerResult").textContent="آدرس معتبر نیست.";return}
+  $("headerResult").textContent="در حال درخواست…";
+  try{
+    const r=await fetch(u.href,{method:"GET",mode:"cors",signal:AbortSignal.timeout(9000)});
+    const names=["strict-transport-security","content-security-policy","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"];
+    const rows=names.map(n=>`${n}: ${r.headers.get(n)||"قابل مشاهده نیست / وجود ندارد"}`);
+    $("headerResult").textContent="HTTP "+r.status+"\n"+rows.join("\n");
+    addReport("هدرهای امنیتی",u.hostname,"پاسخ قابل خواندن؛ "+r.status);
+  }catch(e){$("headerResult").textContent="هدرها قابل خواندن نیستند. احتمالاً CORS یا محدودیت شبکه مانع شده است؛ این موضوع به معنی ناامن‌بودن سایت نیست.";addReport("هدرهای امنیتی",u.hostname,"غیرقابل خواندن به‌دلیل محدودیت مرورگر")}
+});
+const terminalLines=$("terminalOutput");
+function termLine(text,cls=""){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=text;terminalLines.appendChild(d);terminalLines.scrollTop=terminalLines.scrollHeight}
+function command(){
+  const input=$("terminalInput"),cmd=input.value.trim().toLowerCase();if(!cmd)return;
+  termLine("visitor@666:~$ "+cmd,"prompt");input.value="";
+  const actions={
+    help:()=>["Available commands:","help       - show commands","status     - system status","tools      - list tools","reports    - report count","clear      - clear terminal","about      - about this lab"],
+    status:()=>["SYSTEM: READY","MODE: CLIENT-SIDE EDUCATIONAL LAB","STORAGE: LOCAL BROWSER"],
+    tools:()=>["URL phishing heuristics","Password strength evaluator","DNS-over-HTTPS lookup","HTTPS reachability test","Security response headers (CORS-limited)"],
+    reports:()=>["Saved reports: "+getReports().length],
+    about:()=>["666 IG SECURITY browser edition","No Instagram account access. No credential collection."]
+  };
+  if(cmd==="clear"){terminalLines.innerHTML="";return}
+  if(actions[cmd])actions[cmd]().forEach(x=>termLine(x,"info"));else termLine("Unknown command. Type help.","err");
+}
+$("runCommand").addEventListener("click",command);
+$("terminalInput").addEventListener("keydown",e=>{if(e.key==="Enter")command()});
+$("exportReports").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(getReports(),null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="666-ig-security-reports.json";a.click();URL.revokeObjectURL(a.href);
+});
+$("clearReports").addEventListener("click",()=>{
+  if(confirm("تمام گزارش‌های ذخیره‌شده در این مرورگر پاک شوند؟")){localStorage.removeItem(storeKey);refreshReports()}
+});
+refreshReports();
+</script>
+</body>
+</html>
